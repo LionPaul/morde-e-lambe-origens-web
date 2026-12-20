@@ -1,0 +1,8 @@
+{
+  "name": "Remix Morde \u0026 Lambe 2",
+  "description": "Roguelike gótico de vampiro estilo Binding of Isaac onde dominar a hora de morder e a hora de lamber decide sua sobrevivência através de quatro estágios e seus chefes finais.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

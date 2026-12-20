@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Infant", Georgia, serif;
+  --font-sans: "PT Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "Spline Sans Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-crimson: #7A0012;
+  --color-crimson-bright: #9E1B24;
+  --color-rose-muted: #944745;
+  --color-rose-glow: #FF9F9A;
+  --color-abyss-teal: #003F52;
+  --color-shadow-teal: #005871;
+  --color-armor-cyan: #72C8DF;
+  --color-gothic-gold: #C89B3C;
+  --color-obsidian: #140E0E;
+  --color-surface-dark: #211717;
+  --color-surface-card: #2A1E1E;
+  --color-outline-warm: #4A3837;
+  --color-parchment: #FFF8F7;
+  --color-ash: #C7B3B1;
+  --color-muted-ash: #8D706E;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    height: 100dvh;
+    margin: 0;
+    padding: 0;
+    background-color: #140E0E;
+    color: #FFF8F7;
+    font-family: var(--font-sans);
+    overflow: hidden;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior: none;
+  }
+
+  button:focus-visible,
+  a:focus-visible {
+    outline: 2px solid #C89B3C;
+    outline-offset: 2px;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.text-stroke-dark {
+  paint-order: stroke fill;
+  -webkit-text-stroke: 3px rgba(20, 14, 14, 0.9);
+}
+
+.touch-game-layer {
+  touch-action: none;
+}
+
+@keyframes pulseSubtle {
+  0%, 100% {
+    opacity: 0.88;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+
+@keyframes emberDrift {
+  0% {
+    transform: translateY(0px) translateX(0px);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.72;
+  }
+  80% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translateY(-130px) translateX(22px);
+    opacity: 0;
+  }
+}
+
+.animate-pulse-subtle {
+  animation: pulseSubtle 1.5s ease-in-out infinite;
+}
+
+.animate-ember {
+  animation: emberDrift 6.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pulse-subtle,
+  .animate-ember {
+    animation: none;
+  }
+}
